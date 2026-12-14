@@ -9,7 +9,12 @@ def main():
     jour = sys.argv[1]
     input_path = f"/work/data/pageviews/{jour}/pageviews-{jour}-*.gz"
 
-    spark = SparkSession.builder.appName(f"TP_Wikipedia_{jour}").getOrCreate()
+    spark = (
+        SparkSession.builder
+        .master("spark://spark-master:7077")
+        .appName(f"TP_Wikipedia_{jour}")
+        .getOrCreate()
+    )
     sc = spark.sparkContext
     sc.setLogLevel("WARN")
 
