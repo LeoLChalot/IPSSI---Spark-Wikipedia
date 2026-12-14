@@ -1,0 +1,7 @@
+.venv
+data/**
+conf/**
+correction/**
+grafana/dashboards/**
+grafana/provisioning/**
+prometheus/**
